@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Abhishek Bandari — Data Engineer & BI Developer</title>
+<meta name="description" content="Portfolio of Abhishek Bandari, London-based Data Engineer and BI Developer. Python, SQL, PySpark, Azure, Microsoft Fabric, Power BI, Databricks and Snowflake."/>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --surface2:#eaf0f8; --ink:#0b1526; --muted:#4d5f7a;
+  --line:#d7e1ee; --accent:#0067c0; --accent2:#00a3a3; --amber:#e08a00;
+  --hero-bg:#071224; --hero-ink:#eef5ff; --hero-muted:#a9bedd;
+  --shadow:0 18px 45px rgba(11,40,80,.12); --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#070e1c; --surface:#0d1830; --surface2:#122240; --ink:#eef4ff; --muted:#a7b9d4; --line:#1e3357; --accent:#4db2ff; --accent2:#2dd4bf; --amber:#f5b544; --shadow:0 18px 45px rgba(0,0,0,.45); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+h1,h2,h3{font-family:Sora,Manrope,sans-serif;line-height:1.12;margin:0}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.mono{font-family:"JetBrains Mono",monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:14px;min-height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Sora,sans-serif;font-weight:800;text-decoration:none}
+.logo-badge{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0078d4,#00b7a5);font-size:.85rem;letter-spacing:.02em;box-shadow:0 8px 20px rgba(0,120,212,.35)}
+.nav-links{margin-left:auto;display:flex;gap:4px;align-items:center}
+.nav-links a{text-decoration:none;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;color:var(--muted)}
+.nav-links a:hover{color:var(--ink);background:var(--surface2)}
+.nav-links a.btn-primary{color:#fff}
+.nav-links a.btn-primary:hover{color:#fff;background:linear-gradient(135deg,#0078d4,#009e94)}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:12px 20px;min-height:44px;border:1px solid transparent;transition:transform .2s,box-shadow .2s;cursor:pointer;font-family:inherit;font-size:.95rem}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:linear-gradient(135deg,#0078d4,#009e94);color:#fff;box-shadow:0 12px 28px rgba(0,120,212,.35)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn-small{padding:9px 16px;min-height:40px}
+@media(max-width:760px){.nav-links a:not(.btn){display:none}}
+
+/* hero */
+.hero{position:relative;background:radial-gradient(900px 520px at 85% -10%,rgba(0,183,165,.28),transparent 60%),radial-gradient(800px 500px at -10% 110%,rgba(0,120,212,.35),transparent 60%),var(--hero-bg);color:var(--hero-ink);overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero-in{position:relative;padding-top:72px;padding-bottom:64px;display:grid;grid-template-columns:1.25fr .75fr;gap:44px;align-items:center}
+@media(max-width:880px){.hero-in{grid-template-columns:1fr;padding-top:48px;padding-bottom:52px}}
+.avail{display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(45,212,191,.5);background:rgba(45,212,191,.12);color:#7ef0dd;border-radius:999px;padding:7px 14px;font-weight:700;font-size:.85rem}
+.dot{width:9px;height:9px;border-radius:50%;background:#2dd4bf;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,212,191,.55)}70%{box-shadow:0 0 0 9px rgba(45,212,191,0)}100%{box-shadow:0 0 0 0 rgba(45,212,191,0)}}
+.hero h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:800;letter-spacing:-.02em;margin:20px 0 6px}
+.hero h1 .grad{background:linear-gradient(92deg,#5ec2ff,#2dd4bf 60%,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role-line{font-family:Sora,sans-serif;font-size:clamp(1.15rem,3vw,1.5rem);font-weight:700;min-height:1.6em}
+#role{color:#7ef0dd}
+.caret{display:inline-block;width:3px;height:1em;background:#7ef0dd;vertical-align:-.12em;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lede{color:var(--hero-muted);font-size:1.06rem;max-width:34em;margin:16px 0 26px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.hero .btn-ghost{border-color:rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.hero-meta{margin-top:22px;color:var(--hero-muted);font-size:.92rem;display:flex;flex-wrap:wrap;gap:8px 20px}
+.hero-meta b{color:#fff}
+
+/* pipeline card */
+.pipe{background:rgba(10,25,50,.72);border:1px solid rgba(120,180,255,.28);border-radius:var(--radius);padding:22px;backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.pipe h3{font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:#9fd0ff;margin-bottom:16px}
+.stage{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.stage .ic{width:38px;height:38px;flex:0 0 38px;border-radius:10px;display:grid;place-items:center;font-size:1.05rem;background:linear-gradient(135deg,rgba(0,120,212,.55),rgba(0,183,165,.45))}
+.stage b{display:block;font-size:.95rem;line-height:1.25}
+.stage span{font-size:.8rem;color:var(--hero-muted)}
+.flow{height:26px;margin-left:32px;border-left:2px dashed rgba(94,194,255,.5);position:relative}
+.flow i{position:absolute;left:-5px;top:0;width:8px;height:8px;border-radius:50%;background:#2dd4bf;animation:drop 1.6s linear infinite}
+.flow i:nth-child(2){animation-delay:.8s;background:#5ec2ff}
+@keyframes drop{from{top:-4px;opacity:0}25%{opacity:1}to{top:22px;opacity:0}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 0;position:relative;z-index:2}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);text-align:center}
+.stat .num{font-family:Sora,sans-serif;font-size:1.9rem;font-weight:800;color:var(--accent)}
+.stat .lbl{color:var(--muted);font-weight:700;font-size:.85rem}
+
+/* marquee */
+.marquee{overflow:hidden;margin:44px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq-track{display:flex;gap:12px;width:max-content;animation:mq 30s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.chip{white-space:nowrap;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:800;font-size:.92rem}
+.chip em{font-style:normal;color:var(--accent2)}
+
+/* sections */
+section{padding:64px 0 8px}
+.kicker{font-family:"JetBrains Mono",monospace;color:var(--accent2);font-weight:600;font-size:.85rem;letter-spacing:.06em}
+section h2{font-size:clamp(1.7rem,4.5vw,2.4rem);font-weight:800;letter-spacing:-.01em;margin:8px 0 10px}
+.sub{color:var(--muted);max-width:44em;margin:0 0 28px}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+/* what I do */
+.do-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.do-grid{grid-template-columns:1fr}}
+.do{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);transition:transform .25s}
+.do:hover{transform:translateY(-5px)}
+.do .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:16px;color:#fff}
+.do:nth-child(1) .ic{background:linear-gradient(135deg,#0078d4,#4db2ff)}
+.do:nth-child(2) .ic{background:linear-gradient(135deg,#009e94,#2dd4bf)}
+.do:nth-child(3) .ic{background:linear-gradient(135deg,#e08a00,#f5b544)}
+.do h3{font-size:1.12rem;margin-bottom:8px}
+.do p{color:var(--muted);margin:0;font-size:.96rem}
+
+/* timeline */
+.tl{position:relative;margin-left:10px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--accent),var(--accent2),var(--amber));border-radius:2px}
+.tl-item{position:relative;padding-bottom:30px}
+.tl-item::before{content:"";position:absolute;left:-34px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--surface);border:4px solid var(--accent);box-sizing:border-box}
+.tl-item:nth-child(2)::before{border-color:var(--accent2)}
+.tl-item:nth-child(3)::before{border-color:var(--amber)}
+.tl-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.when{font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;color:var(--accent);background:var(--surface2);border-radius:999px;padding:4px 12px;display:inline-block}
+.tl-card h3{font-size:1.18rem;margin:12px 0 2px}
+.org{font-weight:800;color:var(--accent2);margin-bottom:10px}
+.tl-card ul{margin:0;padding-left:20px;color:var(--muted)}
+.tl-card li{margin:6px 0}
+.tl-card li b{color:var(--ink)}
+
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.filter{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;border-radius:999px;padding:10px 18px;min-height:42px;cursor:pointer;font-family:inherit;font-size:.92rem;transition:all .2s}
+.filter.active{background:linear-gradient(135deg,#0078d4,#009e94);color:#fff;border-color:transparent}
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:940px){.proj-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.proj-grid{grid-template-columns:1fr}}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s,opacity .3s;transform-style:preserve-3d;will-change:transform}
+.proj.hide{display:none}
+.proj .tag{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--surface2);padding:4px 11px;border-radius:999px;margin-bottom:14px}
+.proj h3{font-size:1.08rem;margin-bottom:8px}
+.proj p{color:var(--muted);font-size:.94rem;margin:0 0 16px;flex:1}
+.stack{display:flex;flex-wrap:wrap;gap:7px}
+.stack span{font-size:.78rem;font-weight:800;border:1px solid var(--line);border-radius:8px;padding:4px 9px;color:var(--muted)}
+.proj{cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;appearance:none}
+.proj:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
+.proj .more{margin-top:18px;display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--accent);font-size:.92rem}
+.proj .more i{font-style:normal;transition:transform .2s}
+.proj:hover .more i{transform:translateX(4px)}
+.proj:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+
+/* project deep-dive modal */
+.modal-back{position:fixed;inset:0;z-index:100;background:rgba(3,10,24,.72);backdrop-filter:blur(8px);display:none;align-items:flex-end;justify-content:center;padding:18px}
+.modal-back.open{display:flex}
+.modal{background:var(--bg);color:var(--ink);width:min(920px,100%);max-height:min(92dvh,980px);overflow:auto;border-radius:26px;border:1px solid var(--line);box-shadow:0 40px 100px rgba(0,0,0,.5);animation:modalIn .32s cubic-bezier(.2,.9,.25,1)}
+@keyframes modalIn{from{opacity:0;transform:translateY(28px) scale(.985)}to{opacity:1;transform:none}}
+.modal-hero{position:sticky;top:0;z-index:2;padding:28px 30px 22px;color:#fff;background:radial-gradient(520px 240px at 90% 0%,rgba(45,212,191,.45),transparent 60%),linear-gradient(135deg,#0a2a52,#071224)}
+.modal-hero .tag{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7ef0dd;border:1px solid rgba(126,240,221,.45);background:rgba(45,212,191,.12);padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.modal-hero h3{font-size:clamp(1.55rem,4.5vw,2.3rem);font-weight:800;max-width:18em}
+.modal-hero p{color:#bcd2f2;margin:12px 0 0;max-width:44em}
+.modal-close{position:absolute;top:18px;right:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;font-size:1.25rem;cursor:pointer;display:grid;place-items:center}
+.modal-close:hover{background:rgba(255,255,255,.22)}
+.modal-body{padding:26px 30px 30px}
+.deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.deep-grid{grid-template-columns:1fr}.modal-back{padding:0}.modal{border-radius:24px 24px 0 0;max-height:94dvh}.modal-hero{padding:24px 20px 20px}.modal-body{padding:22px 20px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}}
+.deep{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.deep.wide{grid-column:1/-1}
+.deep h4{font-family:Sora,sans-serif;font-size:.98rem;margin:0 0 9px;display:flex;gap:9px;align-items:center}
+.deep p{color:var(--muted);margin:0;font-size:.95rem}
+.deep ul{margin:0;padding-left:19px;color:var(--muted);font-size:.95rem}
+.deep li{margin:6px 0}
+.flow-steps{display:flex;flex-wrap:wrap;gap:9px;align-items:stretch}
+.flow-step{flex:1 1 120px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:13px;position:relative}
+.flow-step b{display:block;font-size:.86rem;line-height:1.3}
+.flow-step span{font-size:.79rem;color:var(--muted);line-height:1.45;display:block;margin-top:4px}
+.flow-step .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0078d4,#009e94);color:#fff;font-size:.74rem;font-weight:800;margin-bottom:9px}
+.modal-nav{display:flex;gap:10px;justify-content:space-between;margin-top:20px;flex-wrap:wrap}
+.modal-nav button{border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:800;border-radius:999px;padding:11px 18px;min-height:44px;cursor:pointer}
+.modal-nav button:hover{border-color:var(--accent);color:var(--accent)}
+body.modal-open{overflow:hidden}
+
+/* skills */
+.skill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.skill-grid{grid-template-columns:1fr}}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.skill h3{font-size:1.02rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.skill h3 .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);font-size:1rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:var(--surface2);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.88rem;transition:transform .15s,background .15s}
+.tags span:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--accent) 18%,var(--surface2))}
+
+/* certs */
+.cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.cert-grid{grid-template-columns:1fr}}
+.cert-box{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.cert-box h3{font-size:1.05rem;margin-bottom:16px}
+.cert{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line)}
+.cert:first-of-type{border-top:none;padding-top:0}
+.cert .badge{flex:0 0 46px;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-family:Sora,sans-serif;font-weight:800;font-size:.72rem;color:#fff;text-align:center;line-height:1.1;padding:3px}
+.b-az{background:linear-gradient(135deg,#0078d4,#4db2ff)} .b-fab{background:linear-gradient(135deg,#009e94,#2dd4bf)} .b-db{background:linear-gradient(135deg,#c73e1d,#ff6b4a)} .b-pbi{background:linear-gradient(135deg,#b77900,#f5b544)}
+.cert b{display:block;line-height:1.3}
+.cert span{color:var(--muted);font-size:.88rem}
+.pill{display:inline-block;font-size:.72rem;font-weight:800;border-radius:999px;padding:3px 10px;margin-top:5px}
+.pill.earned{background:rgba(0,158,148,.15);color:var(--accent2)}
+.pill.prep{background:rgba(224,138,0,.16);color:var(--amber)}
+
+/* education + contact */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.edu{grid-template-columns:1fr}}
+.edu-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.edu-card h3{font-size:1.1rem;margin:10px 0 4px}
+.edu-card p{color:var(--muted);margin:0}
+.contact{margin:72px 0 56px;position:relative;overflow:hidden;border-radius:28px;padding:52px 28px;text-align:center;color:#fff;background:radial-gradient(600px 300px at 80% 0%,rgba(45,212,191,.4),transparent 60%),linear-gradient(135deg,#0a2a52,#071224)}
+.contact h2{color:#fff;font-size:clamp(1.8rem,5vw,2.6rem)}
+.contact p{color:#bcd2f2;max-width:36em;margin:14px auto 28px}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.contact .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:rgba(255,255,255,.07)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.9rem}
+.foot{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+footer a{font-weight:700;text-decoration:none;padding:8px 4px;display:inline-block}
+footer a:hover{color:var(--accent)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .mq-track{animation:none;flex-wrap:wrap;width:auto}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav-in">
+  <a class="logo" href="#top"><span class="logo-badge">AB</span> Abhishek Bandari</a>
+  <div class="nav-links">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a>
+    <a class="btn btn-primary btn-small" href="mailto:abhishek.bandari.work@gmail.com">Hire me</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <div>
+      <span class="avail"><span class="dot"></span> Open to Data Engineer &amp; BI roles across the UK</span>
+      <h1>Abhishek<br><span class="grad">Bandari</span></h1>
+      <div class="role-line"><span id="role">Data Engineer</span><span class="caret" aria-hidden="true"></span></div>
+      <p class="lede">London-based MSc Computer Science candidate at the University of East London, building cloud data pipelines and BI that turn messy contract, CRM and billing data into clean, AI-ready datasets teams can actually use.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="mailto:abhishek.bandari.work@gmail.com">✉️ Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/abhishek-bandari" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-ghost" href="https://github.com/abhibandari07" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+      <div class="hero-meta">
+        <span>📍 <b>London, UK</b> · remote / hybrid / office</span>
+        <span>🎓 MSc finishing <b>15 Jan 2027</b></span>
+      </div>
+    </div>
+    <div class="pipe" aria-label="Example data pipeline">
+      <h3>How I build data products</h3>
+      <div class="stage"><div class="ic">🗂️</div><div><b>Ingest</b><span>Contracts · CRM · billing · APIs</span></div></div>
+      <div class="flow"><i></i><i></i></div>
+      <div class="stage"><div class="ic">⚙️</div><div><b>Transform</b><span>Azure Data Factory · Databricks · PySpark</span></div></div>
+      <div class="flow"><i></i><i></i></div>
+      <div class="stage"><div class="ic">🧊</div><div><b>Model &amp; store</b><span>Fabric · OneLake · Delta Lake · Synapse</span></div></div>
+      <div class="flow"><i></i><i></i></div>
+      <div class="stage"><div class="ic">📊</div><div><b>Deliver insight</b><span>Power BI reports people trust</span></div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><div class="num"><span data-count="1000">0</span>s</div><div class="lbl">of contracts cleaned &amp; standardised at caba</div></div>
+    <div class="stat reveal d1"><div class="num"><span data-count="7">0</span>-stage</div><div class="lbl">client-journey data workflow modelled</div></div>
+    <div class="stat reveal d2"><div class="num"><span data-count="3">0</span></div><div class="lbl">cloud &amp; data certifications earned</div></div>
+    <div class="stat reveal d3"><div class="num">2027</div><div class="lbl">MSc Computer Science, UEL</div></div>
+  </div>
+
+  <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+  <section id="about">
+    <div class="kicker reveal">// what I do</div>
+    <h2 class="reveal">Data engineering, end to end</h2>
+    <p class="sub reveal">From raw, messy source data to a dashboard a legal or business team can act on — I enjoy the whole journey, and making information easier to use.</p>
+    <div class="do-grid">
+      <article class="do reveal"><div class="ic">🔧</div><h3>Build pipelines</h3><p>ETL and ELT pipelines with Azure Data Factory, Databricks and PySpark — ingestion, cleaning, standardising and joining data into one structured, AI-ready dataset.</p></article>
+      <article class="do reveal d1"><div class="ic">☁️</div><h3>Model on the cloud</h3><p>Microsoft Fabric, OneLake, Delta Lake and Synapse on Azure, plus AWS foundations (EC2, S3, VPC, IAM) — modelled for analytics, governed with Unity Catalog and Purview.</p></article>
+      <article class="do reveal d2"><div class="ic">📈</div><h3>Report with Power BI</h3><p>BI and analytics reporting that surfaces patterns and risks clearly, so teams don't have to review thousands of documents or rows by hand.</p></article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="kicker reveal">// experience</div>
+    <h2 class="reveal">Where I've worked</h2>
+    <p class="sub reveal">Real placement work with real data — contracts, clients and research datasets.</p>
+    <div class="tl">
+      <div class="tl-item reveal"><div class="tl-card">
+        <span class="when">Sep 2026 – Jan 2027</span>
+        <h3>Placement Project – Data Engineering &amp; BI</h3>
+        <div class="org">Entrepreneur Lifestyle</div>
+        <ul>
+          <li>Modelled the client journey as structured data in ClickUp — <b>seven stages</b> with defined owners, dependencies and status fields, so client progress can be tracked and reported consistently instead of chased manually.</li>
+          <li>Reviewed how client information was captured and tracked, then designed <b>data-quality and automation points</b> for approvals, status updates and information handling, with AI support where it removes repetitive manual work.</li>
+          <li>Built the prototype as a <b>reporting-ready workflow</b>: one consistent view of where every client sits, designed to feed BI-style status reporting for the team.</li>
+        </ul>
+      </div></div>
+      <div class="tl-item reveal"><div class="tl-card">
+        <span class="when">Jul 2026 – Sep 2026</span>
+        <h3>AI Engineering Work-Based Learning</h3>
+        <div class="org">caba · London</div>
+        <ul>
+          <li>Helped build a <b>central contract data pipeline</b> — cleaning and standardising <b>thousands of contracts</b>, then combining them with CRM and billing records into one structured, AI-ready dataset.</li>
+          <li>Set up and tested <b>AI document-extraction workflows</b> to identify risk clauses, key obligations and commonly negotiated terms, refining prompts through testing.</li>
+          <li>Prepared reports on contract patterns and clause trends, giving the legal team a clearer view of risk without reviewing every document manually.</li>
+          <li>Documented the workflow and scaling approach so the team could reuse the process with new contracts.</li>
+        </ul>
+      </div></div>
+      <div class="tl-item reveal"><div class="tl-card">
+        <span class="when">2025 – Present</span>
+        <h3>Project Researcher</h3>
+        <div class="org">University of East London</div>
+        <ul>
+          <li><b>Dissertation:</b> hybrid BERT + CNN/LSTM deep neural network for deceptive review detection, from data preparation through training and evaluation.</li>
+          <li><b>Big data:</b> Apache Spark ETL over large news-article collections to uncover patterns and trends at scale.</li>
+          <li><b>Cloud:</b> multi-tier AWS architecture for a simulated banking system with redundancy, failover and disaster-recovery design.</li>
+        </ul>
+      </div></div>
+      <div class="tl-item reveal"><div class="tl-card">
+        <span class="when">2020 – 2024</span>
+        <h3>Project Assistant</h3>
+        <div class="org">Malla Reddy Institute of Technology &amp; Science</div>
+        <ul>
+          <li>Built an <b>AI Resume Analyser</b> (Python, FastAPI, Hugging Face) that parses CVs, checks ATS compatibility and ranks candidates.</li>
+          <li>Built a <b>computer-vision system</b> to flag helmet-less motorcyclists in CCTV footage and recognise vehicle number plates.</li>
+          <li>Researched <b>IoT security</b> and layered DDoS mitigation — rate limits, traffic filtering and device authentication.</li>
+        </ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="kicker reveal">// projects</div>
+    <h2 class="reveal">Projects, in depth</h2>
+    <p class="sub reveal">Click any project for the full story — the problem, how it works, the architecture, my role, what I learned and where it could go next.</p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter active" data-f="all">All 10 projects</button>
+      <button class="filter" data-f="data">Data engineering &amp; BI</button>
+      <button class="filter" data-f="ai">AI / ML</button>
+      <button class="filter" data-f="cloud">Cloud &amp; security</button>
+    </div>
+    <div class="proj-grid" id="projGrid">
+      <button type="button" class="proj reveal" data-cat="data" data-project="caba"><span class="tag">Placement · caba</span><h3>Central Contract Data Pipeline</h3><p>Cleaned and standardised thousands of contracts and joined them with CRM and billing records into one AI-ready dataset, with AI extraction of risk clauses and obligations.</p><span class="stack"><span>ETL</span><span>Python</span><span>SQL</span><span>AI extraction</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal d1" data-cat="data" data-project="entrepreneur"><span class="tag">Placement · Data Engineering &amp; BI</span><h3>Client Journey Data Model &amp; Status Reporting</h3><p>A seven-stage client data workflow for Entrepreneur Lifestyle — structured stages, owners and status fields designed for consistent tracking and BI-style reporting, with AI automation points.</p><span class="stack"><span>ClickUp</span><span>Data modelling</span><span>Status reporting</span><span>AI automation</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal d2" data-cat="data" data-project="azure"><span class="tag">Data · Azure &amp; Fabric</span><h3>Azure / Fabric / Power BI Data Engineering</h3><p>End-to-end cloud data work: ingest with Data Factory, transform in Databricks and Fabric, model in OneLake / Synapse and report in Power BI.</p><span class="stack"><span>ADF</span><span>Databricks</span><span>Fabric</span><span>Power BI</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal" data-cat="data" data-project="spark"><span class="tag">Data · Spark</span><h3>Big Data Analytics with Apache Spark</h3><p>Processed large collections of news articles with Spark ETL pipelines to uncover patterns and trends at scale.</p><span class="stack"><span>Apache Spark</span><span>PySpark</span><span>Spark SQL</span><span>ETL</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal d1" data-cat="ai" data-project="bert"><span class="tag">AI · MSc Dissertation</span><h3>Deceptive Review Detection — BERT + CNN/LSTM</h3><p>A hybrid deep-learning model that spots fake and deceptive reviews by learning language patterns simpler ML methods overlook.</p><span class="stack"><span>BERT</span><span>TensorFlow</span><span>CNN / LSTM</span><span>NLP</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal d2" data-cat="cloud" data-project="aws"><span class="tag">Cloud · AWS</span><h3>Multi-Tier Banking System on AWS</h3><p>Designed a multi-tier AWS architecture for a simulated banking system with redundancy, failover and disaster-recovery thinking.</p><span class="stack"><span>AWS EC2</span><span>S3</span><span>VPC</span><span>IAM</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal" data-cat="ai" data-project="resume"><span class="tag">AI · NLP</span><h3>AI Resume Analyser</h3><p>NLP recruitment tool that parses CVs, checks ATS compatibility, extracts skills and helps rank candidates for shortlisting.</p><span class="stack"><span>Python</span><span>FastAPI</span><span>Hugging Face</span><span>REST APIs</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal d1" data-cat="ai" data-project="helmet"><span class="tag">AI · Computer Vision</span><h3>Helmet Detection &amp; Vehicle Identification</h3><p>Computer-vision system flagging motorcyclists without helmets in CCTV footage and recognising vehicle number plates automatically.</p><span class="stack"><span>CNNs</span><span>Object detection</span><span>OCR</span><span>Python</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal d2" data-cat="ai" data-project="image"><span class="tag">AI · Deep Learning</span><h3>Image Classification with Transfer Learning</h3><p>Compared VGG16, ResNet152 and DenseNet201 to see how pre-trained vision models perform when adapted to a new classification task.</p><span class="stack"><span>VGG16</span><span>ResNet152</span><span>DenseNet201</span><span>Keras</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+      <button type="button" class="proj reveal" data-cat="cloud" data-project="iot"><span class="tag">Security · IoT</span><h3>IoT Security &amp; DDoS Mitigation</h3><p>Researched how weak IoT devices get recruited into botnets, and designed layered defences — rate limits, filtering and device authentication.</p><span class="stack"><span>IoT security</span><span>DDoS defence</span><span>Authentication</span></span><span class="more">Read the deep dive <i>→</i></span></button>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="kicker reveal">// skills</div>
+    <h2 class="reveal">Toolbox</h2>
+    <p class="sub reveal">The stack I reach for, grouped the way I'd use it on a project.</p>
+    <div class="skill-grid">
+      <div class="skill reveal"><h3><span class="ic">💻</span> Programming &amp; querying</h3><div class="tags"><span>Python</span><span>SQL</span><span>PySpark</span><span>Spark SQL</span><span>Java</span><span>Pandas</span><span>NumPy</span></div></div>
+      <div class="skill reveal d1"><h3><span class="ic">☁️</span> Azure &amp; data platforms</h3><div class="tags"><span>Azure Data Factory</span><span>Databricks</span><span>Microsoft Fabric</span><span>Synapse</span><span>Delta Lake</span><span>OneLake</span><span>Data Lake</span><span>Snowflake</span><span>Azure Functions</span><span>Logic Apps</span></div></div>
+      <div class="skill reveal"><h3><span class="ic">📊</span> BI &amp; analytics</h3><div class="tags"><span>Power BI</span><span>Data warehousing</span><span>Data modelling</span><span>BI reporting</span><span>ETL design</span></div></div>
+      <div class="skill reveal d1"><h3><span class="ic">🤖</span> AI, ML &amp; engineering</h3><div class="tags"><span>TensorFlow / Keras</span><span>BERT / Transformers</span><span>Scikit-learn</span><span>AWS</span><span>FastAPI</span><span>Git</span><span>Unity Catalog</span><span>Microsoft Purview</span><span>DevOps</span></div></div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="kicker reveal">// certifications</div>
+    <h2 class="reveal">Certified — and what's next</h2>
+    <p class="sub reveal">Earned credentials on the left; the exams I'm actively preparing for on the right.</p>
+    <div class="cert-grid">
+      <div class="cert-box reveal"><h3>✅ Earned</h3>
+        <div class="cert"><div class="badge b-az">AZ-900</div><div><b>Microsoft Azure Fundamentals</b><span>AZ-900 · Microsoft</span><br><span class="pill earned">Certified</span></div></div>
+        <div class="cert"><div class="badge b-fab">DP-700</div><div><b>Fabric Data Engineer Associate</b><span>DP-700 · Microsoft Fabric</span><br><span class="pill earned">Certified</span></div></div>
+        <div class="cert"><div class="badge b-db">DBX</div><div><b>Databricks Certified Data Engineer Associate</b><span>Databricks</span><br><span class="pill earned">Certified</span></div></div>
+      </div>
+      <div class="cert-box reveal d1"><h3>🎯 Preparing for</h3>
+        <div class="cert"><div class="badge b-fab">DP-600</div><div><b>Fabric Analytics Engineer Associate</b><span>DP-600 · Microsoft Fabric</span><br><span class="pill prep">In preparation</span></div></div>
+        <div class="cert"><div class="badge b-pbi">PL-300</div><div><b>Power BI Data Analyst Associate</b><span>PL-300 · Microsoft Power BI</span><br><span class="pill prep">In preparation</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="kicker reveal">// education</div>
+    <h2 class="reveal">Education</h2>
+    <div class="edu">
+      <div class="edu-card reveal"><span class="when">2025 – 15 Jan 2027</span><h3>MSc Computer Science (Industrial Placement)</h3><p>University of East London · London, UK</p></div>
+      <div class="edu-card reveal d1"><span class="when">2020 – 2024</span><h3>BEng Computer Science &amp; Engineering</h3><p>Malla Reddy Institute of Technology &amp; Science</p></div>
+    </div>
+  </section>
+
+  <div class="contact reveal" id="contact">
+    <h2>Let's build something with your data</h2>
+    <p>I'm looking for Data Engineer, Cloud Data Engineer, BI Developer, Power BI Developer, ETL Developer, Data Analyst, Database Developer or Analytics Engineer roles — anywhere in the UK, remote, hybrid or office-based.</p>
+    <div class="row">
+      <a class="btn btn-primary" href="mailto:abhishek.bandari.work@gmail.com">✉️ abhishek.bandari.work@gmail.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/abhishek-bandari" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/abhibandari07" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap foot">
+  <span>© <span id="yr"></span> Abhishek Bandari · London, UK</span>
+  <span><a href="mailto:abhishek.bandari.work@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/abhishek-bandari" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/abhibandari07" target="_blank" rel="noopener">GitHub</a></span>
+</div></footer>
+
+<div class="modal-back" id="projectModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-hero">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">×</button>
+      <span class="tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalOverview"></p>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* marquee */
+  var skills = ["Python","SQL","PySpark","Azure Data Factory","Databricks","Microsoft Fabric","Power BI","Snowflake","Synapse","Delta Lake","OneLake","Apache Spark","AWS","FastAPI","TensorFlow","BERT"];
+  var mq = document.getElementById("mq");
+  var html = skills.map(function(s){return '<span class="chip"><em>◆</em> '+s+'</span>';}).join("");
+  mq.innerHTML = html + html;
+
+  /* role rotator (typewriter) */
+  var roles = ["Data Engineer","BI Developer","Azure Data Engineer","Power BI Developer","ETL Developer","Analytics Engineer"];
+  var roleEl = document.getElementById("role");
+  if (reduced) { roleEl.textContent = roles[0]; }
+  else {
+    var ri = 0, ci = roles[0].length, deleting = false;
+    (function tick(){
+      var word = roles[ri];
+      roleEl.textContent = word.slice(0, ci);
+      var delay = deleting ? 38 : 72;
+      if (!deleting && ci === word.length) { delay = 1700; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 320; }
+      else ci += deleting ? -1 : 1;
+      setTimeout(tick, delay);
+    })();
+  }
+
+  /* scroll reveal + counters */
+  function countUp(el){
+    var target = parseInt(el.getAttribute("data-count"), 10);
+    if (reduced || !target) { el.textContent = target ? target.toLocaleString() : el.textContent; return; }
+    var start = null, dur = 1300;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add("in");
+        e.target.querySelectorAll("[data-count]").forEach(countUp);
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.15});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+
+  /* project filter */
+  var filters = document.querySelectorAll(".filter");
+  var cards = document.querySelectorAll(".proj");
+  filters.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filters.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-f");
+      cards.forEach(function(card){
+        var show = f === "all" || card.getAttribute("data-cat") === f;
+        card.classList.toggle("hide", !show);
+        if (show) { card.classList.remove("in"); requestAnimationFrame(function(){ requestAnimationFrame(function(){ card.classList.add("in"); }); }); }
+      });
+    });
+  });
+
+
+  /* ---------- project deep dives ---------- */
+  var PROJECTS = {
+    caba: {
+      tag: "Placement · caba · London", title: "Central Contract Data Pipeline",
+      overview: "Thousands of contracts, CRM records and billing data were scattered and inconsistent. This project brought them into one clean, structured, AI-ready dataset — then used AI to pull out the clauses that matter, so the legal team could see risk patterns without opening every document.",
+      problem: "Contract information lived in documents, while client details sat in the CRM and payment history in billing records. Nothing joined up: formats differed, names were written inconsistently, and answering a simple question like “which contracts carry this risk clause?” meant manual review, document by document.",
+      solution: "Build one central pipeline: collect the contracts, clean and standardise them, join them to CRM and billing records on shared keys, then run AI document extraction over the result to identify risk clauses, key obligations and commonly negotiated terms. Finally, report the patterns back in a form the legal team can act on.",
+      flow: [
+        ["Collect", "Contracts, CRM records and billing data are gathered from their separate sources into one place."],
+        ["Clean & standardise", "Names, dates and formats are made consistent; duplicates and messy values are fixed so records can actually match."],
+        ["Join it together", "Contracts are linked to the right client and billing history, creating one structured record per contract."],
+        ["AI extraction", "AI reads each contract and pulls out risk clauses, obligations and negotiated terms into structured fields."],
+        ["Report the patterns", "Clause trends and risk patterns are summarised for the legal team — no need to re-read thousands of documents."]
+      ],
+      features: ["Standardised thousands of contracts into a single consistent structure", "Joined document data with CRM and billing records into one AI-ready dataset", "AI extraction of risk clauses, obligations and negotiated terms, refined through prompt testing", "Pattern and trend reporting for the legal team", "Documented workflow so the process can be reused and scaled with new contracts"],
+      stack: ["Python", "SQL", "ETL design", "AI document extraction", "Prompt testing", "Data cleaning & standardisation"],
+      role: "AI Engineering work-based learning placement at caba (Jul–Sep 2026). I helped build the pipeline, set up and tested the AI extraction workflows, refined prompts based on results, prepared the pattern reports and documented the scaling approach.",
+      learnings: "Real data is never clean — most of the value came from standardisation and matching before any AI ran. I also learned that AI extraction quality depends on testing prompts against real documents and checking outputs, not just writing one good prompt.",
+      future: "Automate ingestion so new contracts flow in continuously, add confidence scoring and human review queues for low-confidence extractions, and surface everything in a live Power BI dashboard with alerts on high-risk clauses."
+    },
+    entrepreneur: {
+      tag: "Placement · Data Engineering & BI · Entrepreneur Lifestyle", title: "Client Journey Data Model & Status Reporting",
+      overview: "A data engineering and BI placement project: the client journey is modelled as structured data — seven defined stages, owners, dependencies and status fields — so progress can be tracked, checked for quality and reported consistently, with AI automation on the repetitive updates.",
+      problem: "Client information and progress were tracked across procedures and inboxes rather than as one structured dataset. Status was hard to report reliably: approvals waited, information was chased repeatedly, and there was no single consistent view of where each client sat.",
+      solution: "Treat the client journey as a data model first. Define the seven stages and the fields each stage needs — owner, dependency, approval and status — then build that model as a structured workflow in ClickUp. With consistent data captured at every stage, status reporting becomes a query over clean data instead of manual chasing, and AI can automate reminders and routine information handling.",
+      flow: [
+        ["Review the data", "How client information is captured and tracked today is examined to find gaps, inconsistencies and manual chasing."],
+        ["Model the journey", "The client journey is broken into seven clear stages, each with defined fields for owner, dependency and status."],
+        ["Structure & validate", "Owners and dependencies are assigned per stage, so records stay complete and stage order is enforced — data quality by design."],
+        ["Automate updates", "AI support is placed on the repetitive work: approval reminders, status updates and routine information handling."],
+        ["Report the status", "The structured workflow gives one reporting-ready view of client progress — the BI layer the team can read at a glance."]
+      ],
+      features: ["Seven-stage client-journey data model, mapped end to end", "Defined owners, dependencies and status fields for every stage", "Data-quality and AI automation points identified from the real tracking process", "Working ClickUp prototype, ready for team feedback", "Reporting-ready structure for consistent BI-style status views"],
+      stack: ["ClickUp", "Data modelling", "Status reporting", "Data quality", "AI automation"],
+      role: "Placement Project – Data Engineering & BI at Entrepreneur Lifestyle (Sep 2026 – Jan 2027). I reviewed how client data was captured and tracked, designed the seven-stage data model, built the ClickUp prototype and identified where automation improves data quality and reporting. (Described here in general terms only — no client or company-confidential detail.)",
+      learnings: "Good reporting starts with good data modelling: defining stages, owners and status fields up front is what makes the final view trustworthy. The best automation points were the repetitive ones that also kept the data complete and current.",
+      future: "Connect the workflow data to email and CRM sources so stages update themselves, land the structured records in a warehouse or lakehouse, and surface stage durations and bottlenecks in a Power BI dashboard."
+    },
+    azure: {
+      tag: "Data engineering · Azure & Microsoft Fabric", title: "Azure / Fabric / Power BI Data Engineering",
+      overview: "My core specialism, shown as one end-to-end pattern: raw data lands from source systems, Azure Data Factory orchestrates ingestion, Databricks and Fabric transform it with PySpark and SQL, OneLake / Delta Lake store it in an analytics-ready model, and Power BI turns it into reports people trust.",
+      problem: "Business data usually sits in separate systems with different formats and quality. Analysts waste time re-cleaning the same data for every report, numbers disagree between teams, and nobody is sure which figure is right.",
+      solution: "A layered cloud architecture — often called medallion (bronze → silver → gold). Raw data is kept as-is first, then cleaned and conformed, then modelled into business-ready tables. Each layer has one job, so quality problems are caught early and every report reads from the same trusted layer.",
+      flow: [
+        ["Ingest (ADF)", "Azure Data Factory pipelines pull data from source systems, APIs and files on a schedule into the lakehouse."],
+        ["Bronze — raw", "Data lands unchanged in OneLake / Delta format, so the original is always available to replay or audit."],
+        ["Silver — cleaned", "Databricks / Fabric notebooks with PySpark and SQL deduplicate, standardise and join the data."],
+        ["Gold — modelled", "Business-ready fact and dimension tables are built for fast, consistent analytics."],
+        ["Report (Power BI)", "Power BI semantic models and dashboards sit on the gold layer — one version of the truth for every team."]
+      ],
+      features: ["Scheduled, orchestrated ingestion with Azure Data Factory", "PySpark and SQL transformations in Databricks and Microsoft Fabric", "Delta Lake / OneLake storage with layered bronze–silver–gold design", "Governance with Unity Catalog and Microsoft Purview", "Power BI reporting on a governed semantic model"],
+      stack: ["Azure Data Factory", "Databricks", "Microsoft Fabric", "OneLake", "Delta Lake", "Synapse", "PySpark", "SQL", "Power BI"],
+      role: "This is the stack I train and certify in — DP-700 Fabric Data Engineer and Databricks Data Engineer Associate earned, DP-600 and PL-300 in preparation — and the pattern I apply to pipeline work such as the caba contract dataset.",
+      learnings: "Layered design beats one giant transformation: when a number looks wrong, you can trace it layer by layer. Governance and naming discipline matter as much as the code once other people depend on your tables.",
+      future: "Add incremental / CDC loading, automated data-quality checks with alerting, CI/CD for pipelines and notebooks, and real-time streaming paths alongside batch where the business needs fresher data."
+    },
+    spark: {
+      tag: "Big data · Apache Spark · UEL", title: "Big Data Analytics with Apache Spark",
+      overview: "Large collections of news articles are too big to analyse comfortably on one machine. This project uses Apache Spark to spread the work across a cluster — cleaning, transforming and querying the articles in parallel to uncover patterns and trends.",
+      problem: "News data arrives in huge volumes of unstructured text. Loading it into a single-machine tool is slow or impossible, and without structured preprocessing you cannot ask analytical questions of it at all.",
+      solution: "An ETL pipeline built on Spark: ingest the article collection, preprocess the text in parallel (cleaning, tokenising, extracting fields), load it into structured form, then use Spark SQL and aggregations to surface trends across topics, sources and time.",
+      flow: [
+        ["Ingest articles", "The raw news collection is loaded into Spark as a distributed dataset across the cluster."],
+        ["Preprocess in parallel", "Text cleaning and field extraction run on many partitions at once — the work scales with the data."],
+        ["Structure it", "Articles become rows with clean fields (source, date, topic, text features) ready for querying."],
+        ["Analyse with Spark SQL", "Aggregations and trend queries run over the full dataset, not a sample."],
+        ["Surface patterns", "Results show how topics and coverage shift over time — insight that needs the whole corpus."]
+      ],
+      features: ["Distributed ETL that scales beyond single-machine limits", "Parallel text preprocessing with PySpark", "Spark SQL analytics over the full article collection", "Trend and pattern analysis across topics and time"],
+      stack: ["Apache Spark", "PySpark", "Spark SQL", "ETL design", "Python"],
+      role: "Project researcher work at the University of East London — I designed the preprocessing pipeline, wrote the PySpark transformations and built the analysis queries.",
+      learnings: "Thinking in partitions changes how you write code: avoid shuffles, filter early, and let Spark's lazy evaluation optimise the plan. Preprocessing choices made at the start decide what questions you can answer later.",
+      future: "Move the pipeline to Databricks / Fabric for managed Spark, add streaming ingestion for live news, and layer NLP topic modelling and sentiment analysis on top of the structured corpus."
+    },
+    bert: {
+      tag: "AI · MSc dissertation · UEL", title: "Deceptive Review Detection — BERT + CNN/LSTM",
+      overview: "Fake reviews mislead buyers and damage trust in platforms. My dissertation builds a hybrid deep-learning model — BERT for language understanding, combined with CNN and LSTM layers — that learns the subtle writing patterns of deceptive reviews and flags them automatically.",
+      problem: "Deceptive reviews are written to sound genuine, so keyword rules and classic machine learning miss them. The signals are in phrasing, structure and context — exactly what shallow models cannot see, and far too many reviews exist to check by hand.",
+      solution: "Transfer learning plus sequence modelling: BERT converts each review into rich contextual embeddings that capture meaning, CNN layers pick up local phrase patterns, and LSTM layers follow how the review unfolds over its length. The combined representation feeds a classifier that outputs genuine vs deceptive.",
+      flow: [
+        ["Prepare the data", "Labelled genuine and deceptive reviews are cleaned, tokenised and split into train / validation / test sets."],
+        ["BERT embeddings", "A pre-trained BERT model reads each review in context and produces meaning-rich vectors for the text."],
+        ["CNN + LSTM layers", "CNN filters catch telling phrases; LSTM layers track the review's flow and structure across sentences."],
+        ["Classify", "The combined features go through dense layers to predict genuine or deceptive, with a confidence score."],
+        ["Evaluate honestly", "Performance is measured on held-out data with precision, recall and F1 — not just accuracy."]
+      ],
+      features: ["Hybrid architecture: BERT embeddings + CNN phrase features + LSTM sequence features", "Full workflow from data preparation to training and evaluation", "Evaluation with precision / recall / F1 to handle class imbalance properly", "Designed to catch deceptive patterns simpler ML overlooks"],
+      stack: ["BERT / Transformers", "TensorFlow / Keras", "CNN", "LSTM", "NLP", "Python"],
+      role: "My MSc dissertation at the University of East London — research design, data preparation, model architecture, training, evaluation and write-up are all mine.",
+      learnings: "Pre-trained language models give a huge head start, but architecture still matters: each layer type sees a different signal. Careful evaluation design — held-out data, the right metrics — is what makes results believable.",
+      future: "Test on cross-domain reviews (different product categories), add explainability so moderators see why a review was flagged, and deploy as an API that scores reviews in real time."
+    },
+    aws: {
+      tag: "Cloud architecture · AWS · UEL", title: "Multi-Tier Banking System on AWS",
+      overview: "A simulated banking system designed the way real financial platforms must be: separated into tiers, redundant across availability zones, locked down with strict access control, and able to fail over and recover without losing data.",
+      problem: "A banking system cannot go down, cannot leak, and cannot lose transactions. A single server holding the app and the database fails all three tests — one fault or one breach takes everything with it.",
+      solution: "A multi-tier design inside a VPC: a public tier for entry, a private application tier, and an isolated data tier, spread across availability zones for redundancy. IAM controls who and what can access each part, S3 provides durable storage, and failover plus disaster-recovery planning cover the bad days.",
+      flow: [
+        ["User request arrives", "Traffic enters through the public-facing tier — the only part exposed to the internet."],
+        ["Application tier", "EC2 instances in private subnets run the banking logic, unreachable directly from outside."],
+        ["Data tier", "Databases sit in isolated subnets; only the application tier may talk to them."],
+        ["Storage & access control", "S3 holds durable objects and backups; IAM policies grant least-privilege access everywhere."],
+        ["Failover & recovery", "Redundancy across zones plus backup/restore design keeps the system up and data safe through failures."]
+      ],
+      features: ["Three-tier separation: public, application and data layers", "VPC with public/private subnets and controlled routing", "Redundancy and failover across availability zones", "IAM least-privilege access design", "Disaster-recovery planning with durable S3 storage"],
+      stack: ["AWS EC2", "Amazon S3", "VPC", "IAM", "Cloud architecture", "Disaster recovery"],
+      role: "University cloud project at UEL — I designed the architecture, justified each service choice against banking requirements (availability, security, recovery), and documented the failover behaviour.",
+      learnings: "Good cloud design is mostly about failure: what breaks, what it takes down with it, and how you recover. Tiering and least-privilege access are simple ideas that prevent most real-world incidents.",
+      future: "Add infrastructure as code (Terraform / CloudFormation), managed database failover, WAF and encryption everywhere, and monitoring/alerting so failures are seen before users notice."
+    },
+    resume: {
+      tag: "AI · NLP · Recruitment", title: "AI Resume Analyser",
+      overview: "Recruiters drown in CVs and good candidates get filtered out by rigid keyword checks. This tool reads a CV the way a person would — parsing its structure, extracting skills, checking ATS compatibility and ranking candidates against a role.",
+      problem: "Manual CV screening is slow and inconsistent, while simple ATS keyword matching rejects strong candidates who phrase experience differently. Both sides lose: companies miss talent, candidates never hear back.",
+      solution: "An NLP pipeline behind a FastAPI service: parse the CV into sections, extract skills and experience with transformer-based models from Hugging Face, score ATS compatibility (formatting, keywords, structure), and rank candidates against job requirements with an explainable match.",
+      flow: [
+        ["Upload the CV", "A candidate CV is submitted to the FastAPI service as a document."],
+        ["Parse the structure", "Text is extracted and split into sections — experience, skills, education, projects."],
+        ["Extract skills with NLP", "Hugging Face transformer models identify skills and entities, even when worded unusually."],
+        ["Score ATS compatibility", "Formatting, keyword coverage and structure are checked the way applicant tracking systems see them."],
+        ["Rank against the role", "Candidates are scored and ranked against the job description to support shortlisting."]
+      ],
+      features: ["CV parsing into structured sections", "Transformer-based skill and entity extraction", "ATS compatibility checking with actionable signals", "Candidate ranking against a job description", "REST API built with FastAPI"],
+      stack: ["Python", "FastAPI", "Hugging Face", "NLP", "REST APIs"],
+      role: "Built during my time as a Project Assistant at Malla Reddy Institute of Technology & Science — I developed the parsing and extraction pipeline and the API around it.",
+      learnings: "CVs are some of the messiest documents there are — every layout is different. Robust parsing and graceful fallbacks mattered more than model choice, and explainable scores beat a single mystery number.",
+      future: "Add semantic job matching with embeddings, bias checks so ranking stays fair, and a recruiter dashboard showing exactly why each candidate scored as they did."
+    },
+    helmet: {
+      tag: "AI · Computer vision · Road safety", title: "Helmet Detection & Vehicle Identification",
+      overview: "A computer-vision system that watches CCTV-style footage, spots motorcyclists riding without a helmet, and reads the vehicle's number plate — turning hours of video nobody can review into automatic, actionable alerts.",
+      problem: "Helmet enforcement by manual monitoring does not scale: cameras record far more footage than people can watch, and by the time a violation is noticed, the rider is gone and unidentified.",
+      solution: "Two vision stages working together: a CNN-based detector finds motorcyclists and checks for a helmet, and when a violation is found, a plate-recognition stage crops the number plate and reads it with OCR — linking the offence to the vehicle.",
+      flow: [
+        ["Video frames in", "CCTV footage is processed frame by frame so riders are caught as they pass."],
+        ["Detect rider & helmet", "A CNN detector locates the motorcyclist and classifies whether a helmet is being worn."],
+        ["Flag the violation", "Riders without helmets are flagged with their position in the frame."],
+        ["Read the number plate", "The plate region is cropped, cleaned up and read using OCR."],
+        ["Record the alert", "Violation, plate number and frame evidence are stored together for enforcement follow-up."]
+      ],
+      features: ["Automatic helmet / no-helmet detection in video frames", "Number-plate localisation and OCR reading", "Violation records pairing evidence frame with plate text", "Designed for CCTV-style footage rather than staged photos"],
+      stack: ["Python", "CNNs", "Object detection", "OCR", "Computer vision"],
+      role: "Built as a Project Assistant at Malla Reddy Institute of Technology & Science — I worked on the detection approach, plate recognition stage and end-to-end pipeline.",
+      learnings: "Real footage is unkind: motion blur, angles, lighting and occlusion all attack accuracy. The pipeline design — detect, verify, then read the plate — mattered as much as the model itself.",
+      future: "Real-time edge processing on camera hardware, tracking riders across frames to cut false alarms, and integration with traffic-management dashboards."
+    },
+    image: {
+      tag: "AI · Deep learning", title: "Image Classification with Transfer Learning",
+      overview: "Training a vision model from scratch needs enormous data and compute. This project compares three famous pre-trained networks — VGG16, ResNet152 and DenseNet201 — adapted to a new classification task, to see which transfers best and why.",
+      problem: "With a modest dataset, a deep network trained from zero overfits: it memorises training images instead of learning general visual features. But which pre-trained architecture should you start from? The answer depends on depth, feature reuse and cost.",
+      solution: "Transfer learning: take each network pre-trained on large-scale image data, freeze its learned feature layers, add a new classification head for the target task, then fine-tune and compare. Same data, same protocol — the architectures compete fairly.",
+      flow: [
+        ["Prepare images", "The dataset is cleaned, resized and augmented so models see varied examples and overfit less."],
+        ["Load pre-trained models", "VGG16, ResNet152 and DenseNet201 start with visual knowledge learned from millions of images."],
+        ["Adapt the head", "Each model's final layers are replaced with a classifier for the new task's classes."],
+        ["Fine-tune", "Upper layers are gently retrained on the new data while early feature layers stay frozen."],
+        ["Compare fairly", "All three are evaluated on the same held-out test set — accuracy, and the cost of getting it."]
+      ],
+      features: ["Head-to-head comparison of VGG16, ResNet152 and DenseNet201", "Frozen feature extraction plus fine-tuning strategy", "Data augmentation to reduce overfitting", "Fair evaluation on a shared held-out test set"],
+      stack: ["TensorFlow / Keras", "VGG16", "ResNet152", "DenseNet201", "Transfer learning", "Python"],
+      role: "I built the training pipeline, ran the three architecture experiments under a consistent protocol and analysed the trade-offs between depth, accuracy and training cost.",
+      learnings: "Deeper is not automatically better — residual and dense connections exist because very deep plain networks are hard to train. Transfer learning's real lesson: reuse knowledge, spend your data budget on the last mile.",
+      future: "Try modern efficient architectures, measure inference speed and model size alongside accuracy, and deploy the winner behind a small prediction API."
+    },
+    iot: {
+      tag: "Security research · IoT", title: "IoT Security & DDoS Mitigation",
+      overview: "Cameras, routers and sensors ship with weak passwords and rarely get updated — attackers recruit them into botnets that flood targets with traffic. This research maps how that happens and designs layered defences that break the chain.",
+      problem: "IoT devices are numerous, always on, and often insecure by default. Individually harmless, thousands of compromised devices become a DDoS weapon — and owners usually never know their device took part.",
+      solution: "Defence in depth, because no single control holds: strong device authentication so devices cannot be taken over with default credentials, rate limiting so a compromised device cannot flood, and traffic filtering to drop attack patterns before they reach the target.",
+      flow: [
+        ["Weak devices exposed", "Devices with default credentials and open services are discoverable across the internet."],
+        ["Botnet recruitment", "Attackers log in automatically and install malware, enlisting devices silently."],
+        ["Attack launched", "The botnet floods a target with traffic from thousands of sources at once."],
+        ["Layered defence responds", "Authentication blocks takeover, rate limits cap each device, filters drop malicious traffic."],
+        ["Monitor & adapt", "Traffic patterns are watched so new attack shapes are caught and rules updated."]
+      ],
+      features: ["Analysis of how IoT botnets recruit and weaponise devices", "Device authentication as the first line of defence", "Rate limiting to cap per-device traffic abuse", "Traffic filtering against known attack patterns", "Layered design — no single point of failure"],
+      stack: ["IoT security", "DDoS mitigation", "Authentication", "Network filtering", "Rate limiting"],
+      role: "Research work as a Project Assistant at Malla Reddy Institute of Technology & Science — I studied the attack chain and designed the layered mitigation approach.",
+      learnings: "Security fails at the weakest default, not the strongest algorithm. The cheapest fix — unique credentials and authentication — prevents the entire chain, and layering means one bypass is not game over.",
+      future: "Prototype the defences on a test network, add anomaly detection with ML on traffic baselines, and automate response so mitigation starts in seconds, not hours."
+    }
+  };
+  var ORDER = ["caba","entrepreneur","azure","spark","bert","aws","resume","helmet","image","iot"];
+
+  var modalBack = document.getElementById("projectModal");
+  var modalBody = document.getElementById("modalBody");
+  var modalClose = document.getElementById("modalClose");
+  var lastFocus = null, currentKey = null, stepTimer = null, stepIdx = 0, playing = false;
+
+  function esc(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+  function list(items){ return "<ul>" + items.map(function(i){ return "<li>" + esc(i) + "</li>"; }).join("") + "</ul>"; }
+
+  function renderProject(key){
+    var p = PROJECTS[key]; if (!p) return;
+    currentKey = key;
+    document.getElementById("modalTag").textContent = p.tag;
+    document.getElementById("modalTitle").textContent = p.title;
+    document.getElementById("modalOverview").textContent = p.overview;
+    var steps = p.flow.map(function(s, i){
+      return '<button type="button" class="flow-step" data-step="' + i + '" style="font:inherit;text-align:left;cursor:pointer;color:inherit"><span class="n">' + (i+1) + '</span><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></button>';
+    }).join("");
+    var idx = ORDER.indexOf(key);
+    var prev = ORDER[(idx - 1 + ORDER.length) % ORDER.length];
+    var next = ORDER[(idx + 1) % ORDER.length];
+    modalBody.innerHTML =
+      '<div class="deep-grid">' +
+      '<div class="deep"><h4>🧩 The problem</h4><p>' + esc(p.problem) + '</p></div>' +
+      '<div class="deep"><h4>💡 The solution</h4><p>' + esc(p.solution) + '</p></div>' +
+      '<div class="deep wide"><h4>▶️ How it works — step by step</h4>' +
+        '<div class="flow-steps" id="flowSteps">' + steps + '</div>' +
+        '<div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap">' +
+          '<button type="button" id="playBtn" class="btn btn-primary btn-small">⏸ Pause animation</button>' +
+          '<span id="stepCaption" style="font-weight:800;color:var(--accent)"></span>' +
+        '</div>' +
+        '<div style="height:8px;background:var(--surface2);border-radius:99px;margin-top:12px;overflow:hidden"><div id="stepBar" style="height:100%;width:0;background:linear-gradient(90deg,#0078d4,#00b7a5);border-radius:99px;transition:width .5s ease"></div></div>' +
+      '</div>' +
+      '<div class="deep"><h4>⭐ Key features</h4>' + list(p.features) + '</div>' +
+      '<div class="deep"><h4>🛠️ Tech stack</h4><div class="tags">' + p.stack.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + '</div></div>' +
+      '<div class="deep"><h4>🙋 My role</h4><p>' + esc(p.role) + '</p></div>' +
+      '<div class="deep"><h4>📚 What I learned</h4><p>' + esc(p.learnings) + '</p></div>' +
+      '<div class="deep wide"><h4>🚀 Future scope</h4><p>' + esc(p.future) + '</p></div>' +
+      '</div>' +
+      '<div class="modal-nav"><button type="button" data-nav="' + prev + '">← ' + esc(PROJECTS[prev].title) + '</button>' +
+      '<button type="button" data-nav="' + next + '">' + esc(PROJECTS[next].title) + ' →</button></div>';
+
+    modalBody.querySelectorAll("[data-nav]").forEach(function(b){
+      b.addEventListener("click", function(){ renderProject(b.getAttribute("data-nav")); modalBack.querySelector(".modal").scrollTop = 0; });
+    });
+    modalBody.querySelectorAll(".flow-step").forEach(function(el){
+      el.addEventListener("click", function(){ setStep(parseInt(el.getAttribute("data-step"), 10)); restartTimer(); });
+    });
+    document.getElementById("playBtn").addEventListener("click", function(){
+      playing = !playing;
+      this.textContent = playing ? "⏸ Pause animation" : "▶ Play animation";
+      if (playing) restartTimer(); else clearInterval(stepTimer);
+    });
+    stepIdx = 0; playing = !reduced;
+    document.getElementById("playBtn").textContent = playing ? "⏸ Pause animation" : "▶ Play animation";
+    setStep(0);
+    restartTimer();
+  }
+
+  function setStep(i){
+    var p = PROJECTS[currentKey]; if (!p) return;
+    stepIdx = i;
+    modalBody.querySelectorAll(".flow-step").forEach(function(el, j){
+      var active = j === i;
+      el.style.borderColor = active ? "var(--accent2)" : "var(--line)";
+      el.style.background = active ? "color-mix(in srgb, var(--accent2) 16%, var(--surface))" : "var(--surface2)";
+      el.style.transform = active ? "translateY(-4px)" : "none";
+      el.style.boxShadow = active ? "0 14px 30px rgba(0,163,163,.28)" : "none";
+      el.style.transition = "all .45s ease";
+      el.style.opacity = j < i ? ".75" : "1";
+    });
+    var cap = document.getElementById("stepCaption");
+    if (cap) cap.textContent = "Step " + (i+1) + " of " + p.flow.length + ": " + p.flow[i][0];
+    var bar = document.getElementById("stepBar");
+    if (bar) bar.style.width = ((i+1) / p.flow.length * 100) + "%";
+  }
+  function restartTimer(){
+    clearInterval(stepTimer);
+    if (!playing) return;
+    stepTimer = setInterval(function(){
+      var p = PROJECTS[currentKey]; if (!p) return;
+      setStep((stepIdx + 1) % p.flow.length);
+    }, 2400);
+  }
+  function openProject(key, trigger){
+    lastFocus = trigger || document.activeElement;
+    renderProject(key);
+    modalBack.classList.add("open");
+    modalBack.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    modalBack.querySelector(".modal").scrollTop = 0;
+    modalClose.focus();
+  }
+  function closeProject(){
+    modalBack.classList.remove("open");
+    modalBack.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    clearInterval(stepTimer); playing = false;
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-project]").forEach(function(card){
+    card.addEventListener("click", function(){ openProject(card.getAttribute("data-project"), card); });
+  });
+  modalClose.addEventListener("click", closeProject);
+  modalBack.addEventListener("click", function(e){ if (e.target === modalBack) closeProject(); });
+  document.addEventListener("keydown", function(e){
+    if (!modalBack.classList.contains("open")) return;
+    if (e.key === "Escape") closeProject();
+    if (e.key === "ArrowRight") { setStep((stepIdx + 1) % PROJECTS[currentKey].flow.length); restartTimer(); }
+    if (e.key === "ArrowLeft") { var n = PROJECTS[currentKey].flow.length; setStep((stepIdx - 1 + n) % n); restartTimer(); }
+  });
+
+
+  /* subtle tilt on project cards (pointer devices only) */
+  if (!reduced && window.matchMedia("(hover: hover)").matches) {
+    cards.forEach(function(card){
+      card.addEventListener("pointermove", function(ev){
+        var r = card.getBoundingClientRect();
+        var x = (ev.clientX - r.left) / r.width - 0.5;
+        var y = (ev.clientY - r.top) / r.height - 0.5;
+        card.style.transform = "perspective(800px) rotateX(" + (-y * 5) + "deg) rotateY(" + (x * 5) + "deg) translateY(-3px)";
+      });
+      card.addEventListener("pointerleave", function(){ card.style.transform = ""; });
+    });
+  }
+
+  /* hero particle network */
+  var canvas = document.getElementById("net");
+  if (canvas && !reduced) {
+    var ctx = canvas.getContext("2d"), pts = [], W = 0, H = 0, raf = null;
+    function resize(){
+      var hero = canvas.parentElement;
+      W = canvas.width = hero.offsetWidth;
+      H = canvas.height = hero.offsetHeight;
+      var n = Math.min(70, Math.floor(W * H / 22000));
+      pts = [];
+      for (var i = 0; i < n; i++) pts.push({x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-.5)*.45, vy: (Math.random()-.5)*.45});
+    }
+    function draw(){
+      ctx.clearRect(0, 0, W, H);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > W) p.vx *= -1;
+        if (p.y < 0 || p.y > H) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.8, 0, Math.PI*2);
+        ctx.fillStyle = "rgba(126,240,221,.8)"; ctx.fill();
+        for (var j = i + 1; j < pts.length; j++) {
+          var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx*dx + dy*dy;
+          if (d < 15000) {
+            ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = "rgba(94,194,255," + (0.22 * (1 - d/15000)) + ")";
+            ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw);
+    }
+    resize(); draw();
+    window.addEventListener("resize", resize);
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) { cancelAnimationFrame(raf); raf = null; }
+      else if (!raf) draw();
+    });
+  }
+})();
+</script>
+</body>
+</html>
